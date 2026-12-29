@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>The Living Realm</title>
+<meta name="claude:search" content="Videojuego de rol de fantasía medieval en 3D para móvil, en español. Crea un héroe, explora Vadoalto y el bosque de Brumarroble, habla con sus habitantes, tira el D20 y combate por turnos hasta la Cripta del Vigía.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d14">
+<style>html,body{background:#000}#intro{z-index:50;background:#000;position:fixed;inset:0;overflow:hidden}#intro video{aspect-ratio:9/20;pointer-events:none;width:min(100vw,80vh);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
+<script>
+// Si el juego no puede arrancar (por ejemplo, sin gráficos 3D), se explica en lugar de dejar la pantalla en negro.
+addEventListener('error', function (e) { var i = document.getElementById('intro'), v = i && i.querySelector('video'); if (!e.error || !i) return; var f = function () { i.innerHTML = '<p style="position:absolute;inset:auto 24px 45%;text-align:center;color:#f5e9d3;font:18px/1.5 system-ui,sans-serif">El juego no ha podido arrancar. Ciérralo del todo y vuelve a abrirlo. Si sigue igual, comprueba que el navegador está actualizado y permite gráficos 3D (WebGL).</p>'; }; if (v && !v.ended && !v.error && !v.paused) v.addEventListener('ended', f); else f(); });
+addEventListener('unhandledrejection', function (e) { setTimeout(function () { var i = document.getElementById('intro'); if (i && i.querySelector('video')) dispatchEvent(new ErrorEvent('error', { error: e.reason || true })); }, 9000); });
+</script>
+  <script type="module" crossorigin src="./assets/juego.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index.css">
+</head>
+<body>
+<div id="intro"><video src="./assets/presentacion.mp4" autoplay muted playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-label="Presentación de Ibogix Studios"></video></div>
+<div id="juego"><canvas id="vista" aria-label="Mundo del juego"></canvas><div id="tags"></div><div id="hud" class="capa hud"></div><div id="escena" class="capa"></div><div id="paneles" class="capa"></div><div id="avisos" class="capa avisos" role="status"></div><div id="encima" class="capa"></div><div id="velo" class="velo"></div></div>
+</body>
+</html>

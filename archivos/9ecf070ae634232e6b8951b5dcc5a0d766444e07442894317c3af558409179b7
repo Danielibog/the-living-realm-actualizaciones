@@ -1,0 +1,1 @@
+import{registerPlugin as e}from"./dist.js";import{t}from"./juego.js";var n=e(`Preferences`,{web:()=>t(()=>import(`./web3.js`).then(e=>()=>new e.PreferencesWeb),[],import.meta.url)});export{n as Preferences};

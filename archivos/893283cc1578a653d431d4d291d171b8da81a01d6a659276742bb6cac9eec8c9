@@ -1,0 +1,1 @@
+import{registerPlugin as e}from"./dist.js";import{t}from"./juego.js";var n=e(`App`,{web:()=>t(()=>import(`./web.js`).then(e=>()=>new e.AppWeb),[],import.meta.url)});export{n as App};
